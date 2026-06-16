@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>色語覺醒課｜上線前調查問卷 · Pola's Living</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #f5ede8;
+  --paper:    #fdfaf8;
+  --pink:     #f2c4b8;
+  --pink-d:   #e8a898;
+  --pink-dd:  #c97d74;
+  --pink-l:   #faeae5;
+  --pink-ll:  #fdf5f2;
+  --brown:    #6b3a2a;
+  --brown-m:  #9a6a5a;
+  --brown-l:  #b89080;
+  --brown-ll: #d4b8a8;
+  --border:   rgba(180,140,120,0.28);
+  --green:    #9aaa96;
+  --blue:     #8a9bb8;
+  --mauve:    #b08090;
+  --serif:    'Noto Serif TC', serif;
+  --sans:     'Noto Sans TC', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--brown);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-text-size-adjust: 100%;
+}
+
+.wrap {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 0 0 4rem;
+}
+
+/* ── Header ── */
+.hdr {
+  background: var(--paper);
+  border-bottom: 2px solid var(--pink-d);
+  padding: 2.5rem 1.75rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+.hdr::before {
+  content: '';
+  position: absolute; top: -50px; right: -50px;
+  width: 200px; height: 200px; border-radius: 50%;
+  background: var(--pink-l); opacity: 0.5;
+  pointer-events: none;
+}
+.hdr-inner { position: relative; z-index: 1; }
+
+.eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  color: var(--brown-l);
+  margin-bottom: 0.6rem;
+}
+.hdr h1 {
+  font-family: var(--serif);
+  font-size: clamp(1.4rem, 4vw, 1.9rem);
+  font-weight: 400;
+  color: var(--brown);
+  letter-spacing: 0.06em;
+  line-height: 1.45;
+  margin-bottom: 0.5rem;
+}
+.hdr h1 em { font-style: italic; color: var(--pink-dd); }
+
+.hdr-sub {
+  font-size: clamp(0.85rem, 2.5vw, 0.95rem);
+  color: var(--brown-m);
+  line-height: 1.8;
+  margin-bottom: 1.1rem;
+}
+.hdr-dots { display: flex; gap: 6px; margin-bottom: 0.9rem; }
+.dot { width: 8px; height: 8px; border-radius: 50%; }
+
+.hdr-meta { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip {
+  font-size: 0.72rem; letter-spacing: 0.1em;
+  padding: 4px 12px; border-radius: 20px;
+  border: 1px solid var(--brown-ll);
+  color: var(--brown-m);
+}
+
+/* ── Progress ── */
+.prog-wrap { background: var(--pink-ll); }
+.prog-bar { height: 3px; background: var(--pink-dd); width: 0%; transition: width 0.4s; }
+.prog-row {
+  display: flex; justify-content: space-between;
+  padding: 0.5rem 1.75rem;
+  font-size: 0.75rem; color: var(--brown-l);
+}
+
+/* ── Section ── */
+.sec {
+  margin: 1.5rem 1.25rem 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--paper);
+}
+
+.sec-head {
+  padding: 1rem 1.4rem 0.85rem;
+  display: flex; align-items: center; gap: 0.6rem;
+}
+.sec-num {
+  font-family: var(--serif);
+  font-size: 1.15rem; font-weight: 300;
+  color: var(--brown-l); flex-shrink: 0;
+}
+.sec-bar { width: 20px; height: 2px; border-radius: 1px; flex-shrink: 0; }
+.sec-title {
+  font-size: clamp(0.85rem, 2.5vw, 0.95rem);
+  font-weight: 500; color: var(--brown);
+  letter-spacing: 0.05em;
+}
+
+.h-a .sec-head { background: #fdf0ed; border-bottom: 1px solid rgba(232,168,152,0.35); }
+.h-a .sec-bar  { background: var(--pink-d); }
+.h-b .sec-head { background: #f2f5f0; border-bottom: 1px solid rgba(154,170,150,0.35); }
+.h-b .sec-bar  { background: var(--green); }
+.h-c .sec-head { background: #edf2f8; border-bottom: 1px solid rgba(138,155,184,0.35); }
+.h-c .sec-bar  { background: var(--blue); }
+.h-d .sec-head { background: #fdf0ed; border-bottom: 1px solid rgba(201,125,116,0.35); }
+.h-d .sec-bar  { background: var(--pink-dd); }
+.h-e .sec-head { background: #f8f2f5; border-bottom: 1px solid rgba(176,128,144,0.35); }
+.h-e .sec-bar  { background: var(--mauve); }
+.h-f .sec-head { background: #fdf0ed; border-bottom: 1px solid rgba(232,168,152,0.35); }
+.h-f .sec-bar  { background: var(--pink-d); }
+
+/* ── Question ── */
+.q {
+  padding: 1.1rem 1.4rem 1rem;
+  border-bottom: 1px solid rgba(180,140,120,0.1);
+}
+.q:last-child { border-bottom: none; }
+
+.ql {
+  font-size: clamp(0.88rem, 2.5vw, 1rem);
+  font-weight: 500;
+  color: var(--brown);
+  line-height: 1.65;
+  margin-bottom: 0.65rem;
+}
+.req { color: var(--pink-dd); font-size: 0.8rem; margin-left: 3px; }
+
+.qh {
+  font-size: clamp(0.78rem, 2vw, 0.85rem);
+  color: var(--brown-l);
+  margin-top: -0.3rem;
+  margin-bottom: 0.6rem;
+  line-height: 1.6;
+}
+
+/* ── Options ── */
+.opts { display: flex; flex-direction: column; gap: 7px; }
+.opts.g2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 7px;
+}
+
+.opt {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.18s;
+  background: var(--bg);
+}
+.opt:hover { border-color: var(--pink-d); background: var(--pink-ll); }
+.opt input { margin-top: 3px; accent-color: var(--pink-dd); flex-shrink: 0; width: 16px; height: 16px; }
+.opt-t {
+  font-size: clamp(0.85rem, 2.2vw, 0.93rem);
+  line-height: 1.55; color: var(--brown);
+}
+.opt-s {
+  display: block;
+  font-size: clamp(0.75rem, 2vw, 0.8rem);
+  color: var(--brown-l); margin-top: 2px;
+}
+
+/* ── Scale ── */
+.sc-row { display: flex; gap: 5px; }
+.sc-btn {
+  flex: 1; padding: 9px 4px;
+  text-align: center; cursor: pointer;
+  border: 1px solid var(--border);
+  border-radius: 8px; background: var(--bg);
+  font-size: clamp(0.72rem, 2vw, 0.8rem);
+  color: var(--brown-l); transition: all 0.18s;
+  line-height: 1.35;
+}
+.sc-btn:hover { border-color: var(--pink-d); background: var(--pink-ll); color: var(--brown); }
+.sc-btn.on { background: var(--pink-d); border-color: var(--pink-d); color: white; font-weight: 500; }
+.sc-lbl {
+  display: flex; justify-content: space-between;
+  margin-top: 6px;
+  font-size: clamp(0.7rem, 1.8vw, 0.75rem);
+  color: var(--brown-l);
+}
+
+/* ── Price Cards ── */
+.pcards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px; margin-top: 10px;
+}
+.pcard {
+  border: 1.5px solid var(--border);
+  border-radius: 12px; padding: 1rem 0.8rem;
+  cursor: pointer; transition: all 0.2s;
+  background: var(--bg); text-align: center;
+  position: relative;
+}
+.pcard:hover { border-color: var(--pink-d); background: var(--pink-ll); }
+.pcard.on { border-color: var(--pink-dd); border-width: 2px; background: var(--pink-ll); }
+.pbadge {
+  position: absolute; top: -10px; left: 50%;
+  transform: translateX(-50%);
+  background: var(--pink-dd); color: white;
+  font-size: 0.65rem; padding: 3px 10px;
+  border-radius: 12px; white-space: nowrap;
+  letter-spacing: 0.06em;
+}
+.pamt {
+  font-family: var(--serif);
+  font-size: clamp(1.1rem, 3vw, 1.3rem);
+  font-weight: 400; color: var(--brown); margin-bottom: 2px;
+}
+.punt { font-size: 0.72rem; color: var(--brown-l); }
+.ptag { font-size: 0.75rem; color: var(--brown-l); margin-top: 6px; line-height: 1.45; }
+
+/* ── Textarea / Input ── */
+textarea, input[type=email] {
+  width: 100%; padding: 10px 13px;
+  border: 1px solid var(--border);
+  border-radius: 10px; background: var(--bg);
+  font-family: var(--sans);
+  font-size: clamp(0.88rem, 2.2vw, 0.95rem);
+  color: var(--brown); outline: none;
+}
+textarea { min-height: 80px; resize: vertical; }
+textarea:focus, input[type=email]:focus { border-color: var(--pink-d); }
+
+/* ── Submit ── */
+.sub-area {
+  margin: 1.5rem 1.25rem;
+  padding: 1.75rem 1.5rem;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--paper);
+  text-align: center;
+}
+.sub-note {
+  font-size: clamp(0.82rem, 2.2vw, 0.9rem);
+  color: var(--brown-m); margin-bottom: 1.1rem;
+  line-height: 1.8; font-family: var(--serif);
+  font-style: italic;
+}
+.sub-btn {
+  display: inline-block;
+  padding: 0.8rem 3rem;
+  background: transparent;
+  border: 1.5px solid var(--brown-l);
+  border-radius: 32px;
+  font-family: var(--sans);
+  font-size: clamp(0.88rem, 2.2vw, 0.95rem);
+  font-weight: 500; letter-spacing: 0.18em;
+  color: var(--brown); cursor: pointer;
+  transition: all 0.2s;
+}
+.sub-btn:hover {
+  background: var(--pink); border-color: var(--pink-d);
+}
+
+/* ── Thank You ── */
+.ty {
+  display: none;
+  margin: 1.5rem 1.25rem;
+  padding: 3rem 1.5rem;
+  border-radius: 14px;
+  text-align: center;
+  background: var(--paper);
+  border: 1px solid var(--border);
+}
+.ty.show { display: block; }
+.ty-ring {
+  width: 56px; height: 56px; border-radius: 50%;
+  border: 1.5px solid var(--pink-d);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1.1rem;
+  font-family: var(--serif);
+  color: var(--pink-dd); font-size: 1.3rem;
+}
+.ty-h {
+  font-family: var(--serif);
+  font-size: clamp(1.1rem, 3vw, 1.3rem);
+  font-weight: 300; color: var(--brown);
+  margin-bottom: 0.6rem; letter-spacing: 0.06em;
+}
+.ty-p {
+  font-size: clamp(0.85rem, 2.2vw, 0.95rem);
+  color: var(--brown-m); line-height: 1.9;
+}
+.ty-em { color: var(--pink-dd); font-weight: 500; }
+
+/* ── Error message ── */
+.err-msg {
+  display: none;
+  margin: 1rem 1.25rem 0;
+  padding: 0.9rem 1.2rem;
+  background: #fff5f5;
+  border: 1px solid #f2c4b8;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  color: var(--brown);
+  line-height: 1.6;
+}
+.err-msg.show { display: block; }
+
+.gone { display: none; }
+
+/* ── Mobile ── */
+@media (max-width: 480px) {
+  .sec { margin: 1rem 0.75rem 0; }
+  .hdr { padding: 2rem 1.25rem 1.75rem; }
+  .q { padding: 1rem 1.1rem 0.9rem; }
+  .sec-head { padding: 0.9rem 1.1rem 0.75rem; }
+  .sub-area { margin: 1rem 0.75rem; }
+  .pcards { grid-template-columns: repeat(2, 1fr); }
+  .sc-btn { font-size: 0.68rem; padding: 8px 2px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- Header -->
+<div class="hdr">
+  <div class="hdr-inner">
+    <div class="eyebrow">POLA'S LIVING · VERSHE COLOR SURVEY</div>
+    <h1>色語覺醒課<br><em>上線前市場調查問卷</em></h1>
+    <div class="hdr-sub">感謝你願意花 5 分鐘填寫這份問卷。你的回饋將直接影響課程設計、定價與上線時間。所有回答匿名處理，不作商業使用。</div>
+    <div class="hdr-dots">
+      <div class="dot" style="background:#f2c4b8;"></div>
+      <div class="dot" style="background:#e8a898;"></div>
+      <div class="dot" style="background:#c97d74;"></div>
+      <div class="dot" style="background:#9aaa96;"></div>
+      <div class="dot" style="background:#8a9bb8;"></div>
+      <div class="dot" style="background:#b08090;"></div>
+      <div class="dot" style="background:#6b3a2a;"></div>
+    </div>
+    <div class="hdr-meta">
+      <span class="chip">約 5 分鐘</span>
+      <span class="chip">共 6 大題組</span>
+      <span class="chip">完全匿名</span>
+      <span class="chip">2026 上線前限時調查</span>
+    </div>
+  </div>
+</div>
+
+<div class="prog-wrap">
+  <div class="prog-bar" id="pf"></div>
+</div>
+<div class="prog-row">
+  <span id="ptxt">尚未開始填寫</span>
+  <span id="ppct">0%</span>
+</div>
+
+<!-- FORM — submits to Formspree which emails polasliving@gmail.com -->
+<form id="mf" action="https://formspree.io/f/xlgkzqaa" method="POST">
+
+<input type="hidden" name="_subject" value="【色語覺醒課】新問卷回饋通知">
+<input type="hidden" name="_next" value="">
+<input type="hidden" name="d1_價格區間" id="d1v" value="">
+<input type="hidden" name="d2_早鳥購買意願" id="d2v" value="">
+<input type="hidden" name="f1_品牌語句共鳴度" id="f1v" value="">
+
+<!-- SECTION A -->
+<div class="sec h-a">
+  <div class="sec-head">
+    <span class="sec-num">A</span>
+    <div class="sec-bar"></div>
+    <span class="sec-title">關於你的背景</span>
+  </div>
+
+  <div class="q">
+    <div class="ql">A1. 你目前的身份最接近哪一種？<span class="req">*</span></div>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="a1_身份" value="花藝副業者 / 正在建立副業"><span class="opt-t">花藝副業者 / 正在建立副業<span class="opt-s">上班族、已接觸花藝或手作</span></span></label>
+      <label class="opt"><input type="radio" name="a1_身份" value="現有色彩師"><span class="opt-t">現有色彩師<span class="opt-s">持有 JPCA、PCIS、K.IMAGE 或其他色彩資格</span></span></label>
+      <label class="opt"><input type="radio" name="a1_身份" value="小商家主 / 品牌主"><span class="opt-t">小商家主 / 品牌主<span class="opt-s">選物店、咖啡廳、手作工作室等</span></span></label>
+      <label class="opt"><input type="radio" name="a1_身份" value="自媒體創作者 / 斜槓設計師"><span class="opt-t">自媒體創作者 / 斜槓設計師<span class="opt-s">IG 經營者、接案創作者</span></span></label>
+      <label class="opt"><input type="radio" name="a1_身份" value="對色彩感興趣的一般大眾"><span class="opt-t">對色彩感興趣的一般大眾<span class="opt-s">無特定職業背景</span></span></label>
+      <label class="opt"><input type="radio" name="a1_身份" value="其他"><span class="opt-t">其他</span></label>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="ql">A2. 你目前最主要的色彩相關困擾是什麼？<span class="req">*</span></div>
+    <div class="qh">可複選，最多選 2 項</div>
+    <div class="opts">
+      <label class="opt"><input type="checkbox" name="a2_困擾" value="知道自己喜歡什麼，但說不清楚為什麼"><span class="opt-t">知道自己喜歡什麼，但說不清楚為什麼</span></label>
+      <label class="opt"><input type="checkbox" name="a2_困擾" value="品牌或社群視覺不一致，找不到方向"><span class="opt-t">品牌或社群視覺不一致，找不到方向</span></label>
+      <label class="opt"><input type="checkbox" name="a2_困擾" value="花了很多錢找設計師，結果還是不像自己"><span class="opt-t">花了很多錢找設計師，結果還是不像自己</span></label>
+      <label class="opt"><input type="checkbox" name="a2_困擾" value="有色彩技術但說不出和別人的差異"><span class="opt-t">有色彩技術但說不出和別人的差異</span></label>
+      <label class="opt"><input type="checkbox" name="a2_困擾" value="對色彩心理很好奇，但找不到系統化的學習資源"><span class="opt-t">對色彩心理很好奇，但找不到系統化的學習資源</span></label>
+      <label class="opt"><input type="checkbox" name="a2_困擾" value="其他困擾"><span class="opt-t">其他困擾</span></label>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="ql">A3. 你過去是否有接觸過色彩相關課程？<span class="req">*</span></div>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="a3_課程背景" value="沒有，這將是我第一堂色彩課"><span class="opt-t">沒有，這將是我第一堂色彩課</span></label>
+      <label class="opt"><input type="radio" name="a3_課程背景" value="有，但主要是穿搭色彩或四季色型"><span class="opt-t">有，但主要是穿搭色彩或四季色型</span></label>
+      <label class="opt"><input type="radio" name="a3_課程背景" value="有，色彩理論或設計類課程"><span class="opt-t">有，色彩理論或設計類課程</span></label>
+      <label class="opt"><input type="radio" name="a3_課程背景" value="有，心理或自我探索相關課程"><span class="opt-t">有，心理或自我探索相關課程</span></label>
+      <label class="opt"><input type="radio" name="a3_課程背景" value="有，以上多種都接觸過"><span class="opt-t">有，以上多種都接觸過</span></label>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION B -->
+<div class="sec h-b">
+  <div class="sec-head">
+    <span class="sec-num">B</span>
+    <div class="sec-bar"></div>
+    <span class="sec-title">課程內容興趣調查</span>
+  </div>
+
+  <div class="q">
+    <div class="ql">B1. 以下六大核心單元，請選出你最期待的 2–3 個。<span class="req">*</span></div>
+    <div class="opts">
+      <label class="opt"><input type="checkbox" name="b1_期待單元" value="第一堂：你從來不是在選顏色（顏色怎麼反映心理狀態）"><span class="opt-t">第一堂：你從來不是在「選」顏色<span class="opt-s">顏色怎麼反映你的心理狀態</span></span></label>
+      <label class="opt"><input type="checkbox" name="b1_期待單元" value="第二堂：顏色有三層，你只看到最表面那層（Vershe三軸命名法）"><span class="opt-t">第二堂：顏色有三層，你只看到最表面那層<span class="opt-s">Vershe 三軸命名法實作</span></span></label>
+      <label class="opt"><input type="checkbox" name="b1_期待單元" value="第三堂：你的色群是你現在的狀態（8大色群心理解析）"><span class="opt-t">第三堂：你的色群，是你現在的狀態<span class="opt-s">8 大色群心理解析</span></span></label>
+      <label class="opt"><input type="checkbox" name="b1_期待單元" value="第四堂：顏色怎麼在你的空間說話（空間色彩應用）"><span class="opt-t">第四堂：顏色怎麼在你的空間說話<span class="opt-s">空間色彩應用邏輯</span></span></label>
+      <label class="opt"><input type="checkbox" name="b1_期待單元" value="第五堂：顏色怎麼在你的品牌說話（品牌命色思維）"><span class="opt-t">第五堂：顏色怎麼在你的品牌說話<span class="opt-s">品牌命色思維</span></span></label>
+      <label class="opt"><input type="checkbox" name="b1_期待單元" value="第六堂：製作你的色彩語言卡（整合課程成果）"><span class="opt-t">第六堂：製作你的色彩語言卡<span class="opt-s">整合所有學習，建立個人色彩語言</span></span></label>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="ql">B2. 這堂課刻意不包含穿搭色彩鑑定（四季色型、膚色分析），你的看法是？<span class="req">*</span></div>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="b2_穿搭看法" value="完全支持，穿搭色彩市場太多了，這個定位很對"><span class="opt-t">完全支持，穿搭色彩市場太多了，這個定位很對</span></label>
+      <label class="opt"><input type="radio" name="b2_穿搭看法" value="可以接受，我原本對穿搭色彩興趣也不大"><span class="opt-t">可以接受，我原本對穿搭色彩興趣也不大</span></label>
+      <label class="opt"><input type="radio" name="b2_穿搭看法" value="有點可惜，我還是希望有一些穿搭相關的內容"><span class="opt-t">有點可惜，我還是希望有一些穿搭相關的內容</span></label>
+      <label class="opt"><input type="radio" name="b2_穿搭看法" value="不影響我的購買決定"><span class="opt-t">不影響我的購買決定</span></label>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="ql">B3. 課程結束後，你最希望自己能做到什麼？<span class="req">*</span></div>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="b3_學習目標" value="能說出以前說不出口的話，解釋自己的色彩選擇"><span class="opt-t">能說出以前說不出口的話，解釋自己的色彩選擇</span></label>
+      <label class="opt"><input type="radio" name="b3_學習目標" value="能為品牌或空間做出更有把握的色彩決策"><span class="opt-t">能為品牌或空間做出更有把握的色彩決策</span></label>
+      <label class="opt"><input type="radio" name="b3_學習目標" value="開始對客戶說出色彩背後的故事，提高服務價值"><span class="opt-t">開始對客戶說出色彩背後的故事，提高服務價值</span></label>
+      <label class="opt"><input type="radio" name="b3_學習目標" value="更了解自己現在的心理狀態和需求"><span class="opt-t">更了解自己現在的心理狀態和需求</span></label>
+      <label class="opt"><input type="radio" name="b3_學習目標" value="以上都是"><span class="opt-t">以上都是</span></label>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION C -->
+<div class="sec h-c">
+  <div class="sec-head">
+    <span class="sec-num">C</span>
+    <div class="sec-bar"></div>
+    <span class="sec-title">課程形式偏好</span>
+  </div>
+
+  <div class="q">
+    <div class="ql">C1. 你偏好哪種線上課程形式？<span class="req">*</span></div>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="c1_形式" value="預錄影片課（可自由安排時間，反覆觀看）"><span class="opt-t">預錄影片課，可自由安排時間，反覆觀看</span></label>
+      <label class="opt"><input type="radio" name="c1_形式" value="直播課（即時互動，固定時間）"><span class="opt-t">直播課，即時互動，固定時間</span></label>
+      <label class="opt"><input type="radio" name="c1_形式" value="預錄為主＋定期直播Q&A"><span class="opt-t">預錄為主，加上定期直播 Q&amp;A</span></label>
+      <label class="opt"><input type="radio" name="c1_形式" value="預錄為主＋私密社群討論"><span class="opt-t">預錄為主，加上私密社群討論</span></label>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="ql">C2. 每堂課你能接受的時長？<span class="req">*</span></div>
+    <div class="opts g2">
+      <label class="opt"><input type="radio" name="c2_時長" value="20–30 分鐘以內"><span class="opt-t">20–30 分鐘以內</span></label>
+      <label class="opt"><input type="radio" name="c2_時長" value="30–45 分鐘"><span class="opt-t">30–45 分鐘</span></label>
+      <label class="opt"><input type="radio" name="c2_時長" value="45–60 分鐘"><span class="opt-t">45–60 分鐘</span></label>
+      <label class="opt"><input type="radio" name="c2_時長" value="超過 60 分鐘也沒關係"><span class="opt-t">超過 60 分鐘也沒關係</span></label>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="ql">C3. 以下哪些加值服務對你最重要？<span class="req">*</span></div>
+    <div class="opts">
+      <label class="opt"><input type="checkbox" name="c3_加值" value="專屬色彩語言卡（課程最終交付物）"><span class="opt-t">專屬色彩語言卡，課程最終交付物</span></label>
+      <label class="opt"><input type="checkbox" name="c3_加值" value="講師批改色彩語言卡（早鳥加贈）"><span class="opt-t">講師批改色彩語言卡，早鳥加贈</span></label>
+      <label class="opt"><input type="checkbox" name="c3_加值" value="學員私密社群（互相交流）"><span class="opt-t">學員私密社群，互相交流</span></label>
+      <label class="opt"><input type="checkbox" name="c3_加值" value="色票電子檔（部分 Vershe 55色色票）"><span class="opt-t">色票電子檔，部分 Vershe 55色色票</span></label>
+      <label class="opt"><input type="checkbox" name="c3_加值" value="隨堂練習作業表"><span class="opt-t">隨堂練習作業表</span></label>
+      <label class="opt"><input type="checkbox" name="c3_加值" value="後續進階課程的優先折扣"><span class="opt-t">後續進階課程的優先折扣</span></label>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION D -->
+<div class="sec h-d">
+  <div class="sec-head">
+    <span class="sec-num">D</span>
+    <div class="sec-bar"></div>
+    <span class="sec-title">課程定價意見調查</span>
+  </div>
+
+  <div class="q">
+    <div class="ql">D1. 這是一套 6 堂完整線上課程，包含色彩語言卡。你認為最合理的定價範圍是？<span class="req">*</span></div>
+    <div class="qh">6 堂課 × 每堂約 45 分鐘，總學習時數約 5 小時，含專屬色彩語言卡</div>
+    <div class="pcards">
+      <div class="pcard" onclick="selP(this,'NT$1,480 以下（親民入門價）')">
+        <div class="pamt">NT$1,480</div>
+        <div class="punt">以下</div>
+        <div class="ptag">親民入門<br>願意立刻購買</div>
+      </div>
+      <div class="pcard" onclick="selP(this,'NT$1,980（早鳥區間）')">
+        <div class="pbadge">推薦早鳥價</div>
+        <div class="pamt">NT$1,980</div>
+        <div class="punt">早鳥區間</div>
+        <div class="ptag">符合預期<br>可以接受</div>
+      </div>
+      <div class="pcard" onclick="selP(this,'NT$2,480（標準定價）')">
+        <div class="pamt">NT$2,480</div>
+        <div class="punt">標準定價</div>
+        <div class="ptag">稍高但內容好<br>仍會考慮</div>
+      </div>
+      <div class="pcard" onclick="selP(this,'NT$2,980（官方定價）')">
+        <div class="pamt">NT$2,980</div>
+        <div class="punt">官方定價</div>
+        <div class="ptag">需要更多案例<br>才會購買</div>
+      </div>
+      <div class="pcard" onclick="selP(this,'NT$3,500 以上（高端定價）')">
+        <div class="pamt">NT$3,500</div>
+        <div class="punt">以上</div>
+        <div class="ptag">質感很高<br>願意投資</div>
+      </div>
+      <div class="pcard" onclick="selP(this,'免費或低於 NT$500（目前無預算）')">
+        <div class="pamt">免費</div>
+        <div class="punt">或低於 NT$500</div>
+        <div class="ptag">目前無預算<br>但有興趣</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="ql">D2. 早鳥預購方案（限 30 人 · NT$1,980 · 含講師親批色彩語言卡）的購買意願？<span class="req">*</span></div>
+    <div id="sc-d2">
+      <div class="sc-row">
+        <div class="sc-btn" onclick="setSc('d2',1,this)">1<br>完全<br>沒興趣</div>
+        <div class="sc-btn" onclick="setSc('d2',2,this)">2</div>
+        <div class="sc-btn" onclick="setSc('d2',3,this)">3</div>
+        <div class="sc-btn" onclick="setSc('d2',4,this)">4</div>
+        <div class="sc-btn" onclick="setSc('d2',5,this)">5</div>
+        <div class="sc-btn" onclick="setSc('d2',6,this)">6</div>
+        <div class="sc-btn" onclick="setSc('d2',7,this)">7<br>一定<br>會買</div>
+      </div>
+      <div class="sc-lbl"><span>完全沒有興趣</span><span>非常有興趣，一定購買</span></div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="ql">D3. 哪種購買方式最符合你的習慣？<span class="req">*</span></div>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="d3_付款方式" value="一次性付款（買斷）"><span class="opt-t">一次性付款，買斷</span></label>
+      <label class="opt"><input type="radio" name="d3_付款方式" value="分期付款（2–3期）"><span class="opt-t">分期付款，2–3 期</span></label>
+      <label class="opt"><input type="radio" name="d3_付款方式" value="訂閱制（月費，包含多門課）"><span class="opt-t">訂閱制，月費，包含多門課</span></label>
+      <label class="opt"><input type="radio" name="d3_付款方式" value="工作坊形式（單次體驗，低單價入門）"><span class="opt-t">工作坊形式，單次體驗，低單價入門</span></label>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="ql">D4. 如果有「組合優惠」，你最想要的是？</div>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="d4_組合" value="Level 01 + 色群診斷工作坊（體驗組）"><span class="opt-t">Level 01 + 色群診斷工作坊</span></label>
+      <label class="opt"><input type="radio" name="d4_組合" value="Level 01 + Level 02（完整進階組）"><span class="opt-t">Level 01 + Level 02 完整進階組</span></label>
+      <label class="opt"><input type="radio" name="d4_組合" value="Level 01 + 品牌命色1對1諮詢（實戰組）"><span class="opt-t">Level 01 + 品牌命色 1 對 1 諮詢</span></label>
+      <label class="opt"><input type="radio" name="d4_組合" value="不需要組合，單買就好"><span class="opt-t">不需要組合，單買就好</span></label>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION E -->
+<div class="sec h-e">
+  <div class="sec-head">
+    <span class="sec-num">E</span>
+    <div class="sec-bar"></div>
+    <span class="sec-title">市場與購買行為</span>
+  </div>
+
+  <div class="q">
+    <div class="ql">E1. 你通常在哪裡發現值得購買的線上課程？<span class="req">*</span></div>
+    <div class="qh">可複選</div>
+    <div class="opts g2">
+      <label class="opt"><input type="checkbox" name="e1_發現管道" value="Instagram / IG 限動"><span class="opt-t">Instagram / IG 限動</span></label>
+      <label class="opt"><input type="checkbox" name="e1_發現管道" value="朋友或同業推薦"><span class="opt-t">朋友或同業推薦</span></label>
+      <label class="opt"><input type="checkbox" name="e1_發現管道" value="Podcast"><span class="opt-t">Podcast</span></label>
+      <label class="opt"><input type="checkbox" name="e1_發現管道" value="部落格 / 文章"><span class="opt-t">部落格 / 文章</span></label>
+      <label class="opt"><input type="checkbox" name="e1_發現管道" value="YouTube"><span class="opt-t">YouTube</span></label>
+      <label class="opt"><input type="checkbox" name="e1_發現管道" value="Facebook 社群"><span class="opt-t">Facebook 社群</span></label>
+      <label class="opt"><input type="checkbox" name="e1_發現管道" value="電子報 / EDM"><span class="opt-t">電子報 / EDM</span></label>
+      <label class="opt"><input type="checkbox" name="e1_發現管道" value="其他管道"><span class="opt-t">其他</span></label>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="ql">E2. 你通常需要多久才會決定購買一堂 NT$2,000 左右的線上課程？<span class="req">*</span></div>
+    <div class="opts g2">
+      <label class="opt"><input type="radio" name="e2_決策時間" value="當下立刻衝動購買"><span class="opt-t">當下立刻衝動購買</span></label>
+      <label class="opt"><input type="radio" name="e2_決策時間" value="1–3 天考慮後購買"><span class="opt-t">1–3 天考慮後購買</span></label>
+      <label class="opt"><input type="radio" name="e2_決策時間" value="1 週左右"><span class="opt-t">1 週左右</span></label>
+      <label class="opt"><input type="radio" name="e2_決策時間" value="需要 2 週以上"><span class="opt-t">需要 2 週以上</span></label>
+      <label class="opt"><input type="radio" name="e2_決策時間" value="幾乎不會購買線上課程"><span class="opt-t">幾乎不會購買線上課程</span></label>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="ql">E3. 影響你購買線上課程最關鍵的因素是什麼？<span class="req">*</span></div>
+    <div class="qh">請選出最重要的 2 項</div>
+    <div class="opts">
+      <label class="opt"><input type="checkbox" name="e3_關鍵因素" value="講師的真實性與個人風格"><span class="opt-t">講師的真實性與個人風格</span></label>
+      <label class="opt"><input type="checkbox" name="e3_關鍵因素" value="學員見證與成果案例"><span class="opt-t">學員見證與成果案例</span></label>
+      <label class="opt"><input type="checkbox" name="e3_關鍵因素" value="課程試看或免費體驗內容"><span class="opt-t">課程試看或免費體驗內容</span></label>
+      <label class="opt"><input type="checkbox" name="e3_關鍵因素" value="早鳥限時優惠"><span class="opt-t">早鳥限時優惠</span></label>
+      <label class="opt"><input type="checkbox" name="e3_關鍵因素" value="朋友同時購買（同伴效應）"><span class="opt-t">朋友同時購買</span></label>
+      <label class="opt"><input type="checkbox" name="e3_關鍵因素" value="課程內容和我現在的需求剛好對到"><span class="opt-t">課程內容和我現在的需求剛好對到</span></label>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="ql">E4. 上個月，你大約花了多少錢在個人學習或課程上？</div>
+    <div class="opts g2">
+      <label class="opt"><input type="radio" name="e4_學習預算" value="NT$0（本月沒有）"><span class="opt-t">NT$0，本月沒有</span></label>
+      <label class="opt"><input type="radio" name="e4_學習預算" value="NT$500 以下"><span class="opt-t">NT$500 以下</span></label>
+      <label class="opt"><input type="radio" name="e4_學習預算" value="NT$500–2,000"><span class="opt-t">NT$500–2,000</span></label>
+      <label class="opt"><input type="radio" name="e4_學習預算" value="NT$2,000–5,000"><span class="opt-t">NT$2,000–5,000</span></label>
+      <label class="opt"><input type="radio" name="e4_學習預算" value="NT$5,000 以上"><span class="opt-t">NT$5,000 以上</span></label>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION F -->
+<div class="sec h-f">
+  <div class="sec-head">
+    <span class="sec-num">F</span>
+    <div class="sec-bar"></div>
+    <span class="sec-title">開放性回饋 · 預購登記</span>
+  </div>
+
+  <div class="q">
+    <div class="ql">F1. 你對「色彩不是裝飾，是你還沒讀懂的語言」這句話的直覺反應是？<span class="req">*</span></div>
+    <div id="sc-f1">
+      <div class="sc-row">
+        <div class="sc-btn" onclick="setSc('f1',1,this)">1<br>完全<br>無感</div>
+        <div class="sc-btn" onclick="setSc('f1',2,this)">2</div>
+        <div class="sc-btn" onclick="setSc('f1',3,this)">3</div>
+        <div class="sc-btn" onclick="setSc('f1',4,this)">4</div>
+        <div class="sc-btn" onclick="setSc('f1',5,this)">5</div>
+        <div class="sc-btn" onclick="setSc('f1',6,this)">6</div>
+        <div class="sc-btn" onclick="setSc('f1',7,this)">7<br>說到<br>心裡了</div>
+      </div>
+      <div class="sc-lbl"><span>完全無感</span><span>說到我心裡了</span></div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="ql">F2. 還有什麼是你最希望這堂課幫你解決的，而上面的題目沒有提到的？</div>
+    <textarea name="f2_開放回饋" placeholder="請自由填寫，任何想法都歡迎……"></textarea>
+  </div>
+
+  <div class="q">
+    <div class="ql">F3. 如果課程在 2026 年 9 月上線，你的購買意願？<span class="req">*</span></div>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="f3_購買意願" value="高，現在就想預購"><span class="opt-t">高，現在就想預購</span></label>
+      <label class="opt"><input type="radio" name="f3_購買意願" value="中，會追蹤動態，上線後考慮購買"><span class="opt-t">中，會追蹤動態，上線後考慮購買</span></label>
+      <label class="opt"><input type="radio" name="f3_購買意願" value="低，可能不會購買這堂課"><span class="opt-t">低，可能不會購買這堂課</span></label>
+      <label class="opt"><input type="radio" name="f3_購買意願" value="不確定，看課程發布後的口碑再說"><span class="opt-t">不確定，看課程發布後的口碑再說</span></label>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="ql">F4. 如果你有興趣收到早鳥通知，請留下你的 Email（選填）</div>
+    <div class="qh">不填寫也完全沒關係，不影響問卷結果</div>
+    <input type="email" name="f4_Email" placeholder="your@email.com">
+  </div>
+</div>
+
+<div class="err-msg" id="errMsg">
+  請確認所有標示 <span style="color:var(--pink-dd);">*</span> 的必填題目都已作答，再提交問卷。
+</div>
+
+<div class="sub-area">
+  <div class="sub-note">填寫完成後，你的回饋將直接幫助我們設計出更貼近你需求的課程。<br>感謝你花時間成為這堂課的第一批參與者。</div>
+  <button type="button" class="sub-btn" onclick="doSub()">提交問卷　→</button>
+</div>
+
+</form>
+
+<!-- Thank You -->
+<div class="ty" id="ty">
+  <div class="ty-ring">✦</div>
+  <div class="ty-h">謝謝你填寫這份問卷</div>
+  <div class="ty-p">
+    你的回饋對這堂課非常重要。<br>
+    如果你留下了 Email，我們會在課程上線前<br>
+    第一時間通知你早鳥預購資訊。<br><br>
+    <span class="ty-em">色語覺醒課 · 預計 2026 年 9 月上線</span><br><br>
+    在那之前，歡迎追蹤 Pola's Living 的 IG<br>繼續接收色彩語言的日常滋養。
+  </div>
+</div>
+
+</div><!-- .wrap -->
+
+<script>
+function upd() {
+  var req = ['a1_身份','a3_課程背景','b2_穿搭看法','b3_學習目標','c1_形式','c2_時長','d3_付款方式','e2_決策時間','f3_購買意願'];
+  var filled = 0, total = 14;
+  req.forEach(function(n) {
+    if (document.querySelector('input[name="'+n+'"]:checked')) filled++;
+  });
+  ['a2_困擾','b1_期待單元','c3_加值','e1_發現管道','e3_關鍵因素'].forEach(function(n) {
+    if (document.querySelectorAll('input[name="'+n+'"]:checked').length > 0) filled++;
+  });
+  var pct = Math.round(filled / total * 100);
+  document.getElementById('pf').style.width = pct + '%';
+  document.getElementById('ppct').textContent = pct + '%';
+  document.getElementById('ptxt').textContent =
+    pct === 0 ? '尚未開始填寫' :
+    pct < 50  ? '填寫中……' :
+    pct < 100 ? '快完成了！' : '已全部填寫';
+}
+
+document.querySelectorAll('input').forEach(function(el) {
+  el.addEventListener('change', upd);
+});
+
+function setSc(n, v, el) {
+  document.getElementById(n+'v').value = v + ' 分';
+  document.getElementById('sc-'+n).querySelectorAll('.sc-btn').forEach(function(b) {
+    b.classList.remove('on');
+  });
+  el.classList.add('on');
+  upd();
+}
+
+function selP(el, val) {
+  document.querySelectorAll('.pcard').forEach(function(c) { c.classList.remove('on'); });
+  el.classList.add('on');
+  document.getElementById('d1v').value = val;
+  upd();
+}
+
+function doSub() {
+  /* 檢查必填 */
+  var req = ['a1_身份','a3_課程背景','b2_穿搭看法','b3_學習目標','c1_形式','c2_時長','d3_付款方式','e2_決策時間','f3_購買意願'];
+  var missing = false;
+  req.forEach(function(n) {
+    if (!document.querySelector('input[name="'+n+'"]:checked')) missing = true;
+  });
+  if (!document.getElementById('d1v').value) missing = true;
+  if (!document.getElementById('d2v').value) missing = true;
+  if (!document.getElementById('f1v').value) missing = true;
+
+  if (missing) {
+    var msg = document.getElementById('errMsg');
+    msg.classList.add('show');
+    msg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+
+  document.getElementById('errMsg').classList.remove('show');
+  document.getElementById('mf').submit();
+
+  /* 顯示感謝頁（Formspree 會在背景送出） */
+  document.getElementById('mf').classList.add('gone');
+  document.getElementById('ty').classList.add('show');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
